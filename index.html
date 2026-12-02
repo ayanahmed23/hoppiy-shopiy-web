@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoppiy Shopiy · Handmade crochet in Dhaka</title>
+<meta name="description" content="Handmade crochet bags, pouches, hair accessories and more. Delivery all over Dhaka. Order through Instagram.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --denim:#2b4a7c; --denim-d:#1c3157; --sky:#cfe3f6; --sky-l:#e9f3fc; --cream:#fffaf2;
+  --pink:#f4b9cb; --pink-d:#d97c99; --ink:#1f2d47;
+  --display:'Fraunces',serif; --hand:'Caveat',cursive; --body:'Nunito',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;
+  background-image:radial-gradient(var(--sky) 1.2px,transparent 1.3px);background-size:22px 22px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink-d);outline-offset:2px}
+
+/* welcome splash */
+#welcome{position:fixed;inset:0;z-index:100;background:var(--denim);display:grid;place-items:center;padding:24px;
+  background-image:radial-gradient(rgba(255,255,255,.18) 1.4px,transparent 1.5px);background-size:12px 12px;
+  transition:opacity .6s,visibility .6s}
+#welcome.gone{opacity:0;visibility:hidden}
+.w-card{background:var(--cream);border:3px dashed var(--denim);outline:10px solid var(--cream);border-radius:22px;
+  max-width:460px;width:100%;padding:34px 26px;text-align:center;animation:pop .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.w-card img{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:3px solid var(--pink)}
+.w-hand{font-family:var(--hand);font-size:2rem;color:var(--pink-d);line-height:1}
+.w-card h1{font-family:var(--display);font-size:2.3rem;line-height:1.1;margin:6px 0 10px;color:var(--denim)}
+.w-card p{margin-bottom:20px}
+
+.btn{font-family:var(--body);font-weight:700;font-size:1rem;border:0;border-radius:99px;padding:12px 26px;cursor:pointer;
+  background:var(--denim);color:#fff;transition:transform .15s,background .15s;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--denim-d);transform:translateY(-2px)}
+.btn.pink{background:var(--pink);color:var(--ink)}
+.btn.pink:hover{background:var(--pink-d);color:#fff}
+.btn.ghost{background:transparent;color:var(--denim);border:2px solid var(--denim)}
+.btn.ghost:hover{background:var(--sky)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.92);backdrop-filter:blur(8px);
+  border-bottom:2px dashed var(--sky);display:flex;align-items:center;justify-content:space-between;padding:10px 5vw}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand span{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--denim)}
+nav a{margin-left:18px;text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--pink-d)}
+
+/* hero */
+.hero{padding:7vh 5vw 5vh;max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero .hand{font-family:var(--hand);font-size:2rem;color:var(--pink-d)}
+.hero h2{font-family:var(--display);font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;color:var(--denim);margin:4px 0 16px;font-weight:700}
+.hero h2 em{font-weight:500}
+.hero p{max-width:46ch;margin-bottom:22px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.patch{position:relative;border:3px dashed var(--denim);border-radius:18px;padding:10px;background:var(--sky-l);transform:rotate(2.5deg);
+  box-shadow:0 0 0 8px var(--sky-l)}
+.patch img{border-radius:10px;aspect-ratio:1;object-fit:cover;width:100%}
+.stamp{position:absolute;left:-14px;bottom:-16px;background:var(--pink);font-family:var(--hand);font-size:1.4rem;font-weight:700;
+  padding:4px 16px;border-radius:10px;transform:rotate(-5deg)}
+
+.info{max-width:1100px;margin:0 auto 10px;padding:0 5vw;display:flex;gap:12px;flex-wrap:wrap}
+.info div{flex:1 1 220px;background:var(--sky-l);border:2px dashed var(--denim);border-radius:14px;padding:12px 16px;font-weight:600;font-size:.95rem}
+
+/* shop */
+#shop{max-width:1180px;margin:30px auto;padding:0 5vw}
+#shop h3{font-family:var(--display);font-size:2.2rem;color:var(--denim)}
+.sub{font-family:var(--hand);font-size:1.5rem;color:var(--pink-d);margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+.chip{font:600 .9rem var(--body);padding:7px 16px;border-radius:99px;border:2px solid var(--denim);background:transparent;color:var(--denim);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--denim);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.card{background:#fff;border-radius:18px;border:2px dashed var(--denim);padding:10px;display:flex;flex-direction:column;
+  transition:transform .2s}
+.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.card .ph{border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--sky-l)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:12px 6px 6px;display:flex;flex-direction:column;flex:1}
+.cat{font-family:var(--hand);font-size:1.2rem;color:var(--pink-d);line-height:1}
+.card h4{font-family:var(--display);font-size:1.3rem;color:var(--denim);margin:2px 0 4px;line-height:1.2}
+.card p{font-size:.92rem;flex:1;margin-bottom:10px}
+.cols{font-size:.82rem;color:var(--denim);font-weight:600;margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--denim)}
+.price small{font:600 .75rem var(--body);color:var(--ink);opacity:.7}
+.row .btn{padding:9px 20px}
+
+/* about */
+.about{max-width:760px;margin:60px auto;padding:30px 5vw;text-align:center;background:var(--sky-l);border:3px dashed var(--denim);border-radius:22px;outline:8px solid var(--sky-l)}
+.about h3{font-family:var(--display);font-size:2rem;color:var(--denim);margin-bottom:8px}
+footer{text-align:center;padding:30px 5vw 40px;background:var(--denim);color:#fff;margin-top:70px}
+footer .hand{font-family:var(--hand);font-size:1.8rem}
+footer a{color:var(--pink)}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:60;background:rgba(28,49,87,.6);display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#modal.open{display:flex}
+.sheet{background:var(--cream);border-radius:22px;max-width:480px;width:100%;max-height:94vh;overflow:auto;padding:22px;position:relative;border:3px dashed var(--denim)}
+.x{position:absolute;top:10px;right:12px;border:0;background:var(--sky);width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.sheet h4{font-family:var(--display);font-size:1.5rem;color:var(--denim);padding-right:34px}
+.mini{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:8px;margin:12px 0}
+.mini img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--sky);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--denim);outline:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:2px solid var(--sky);background:#fff;border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-weight:600;font-size:.9rem}
+.opt[aria-pressed=true]{border-color:var(--denim);background:var(--sky-l)}
+.note{font-size:.85rem;opacity:.8;margin-top:10px}
+.sheet .btn{width:100%;margin-top:16px}
+.steps{background:var(--sky-l);border:2px dashed var(--denim);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:.95rem}
+.steps ol{padding-left:20px}
+.sum{background:#fff;border-radius:12px;padding:12px;font-size:.9rem;white-space:pre-wrap;border:2px solid var(--sky)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--denim);color:#fff;padding:10px 20px;border-radius:99px;z-index:200;display:none;font-weight:600}
+.err{color:#b3365a;font-size:.85rem;margin-top:6px;display:none}
+
+@media(max-width:760px){.hero{grid-template-columns:1fr}.patch{order:-1;max-width:300px;margin:0 auto}nav a:not(.keep){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="welcome" role="dialog" aria-label="Welcome">
+  <div class="w-card">
+    <img src="logo.jpg" alt="Hoppiy Shopiy logo">
+    <div class="w-hand">welcome to</div>
+    <h1>Hoppiy Shopiy</h1>
+    <p>Every piece here is crocheted by hand, stitch by stitch. Take your time, find something cute, and make it yours.</p>
+    <button class="btn" id="enter">Come in and look around</button>
+  </div>
+</div>
+
+<header>
+  <a class="brand" href="#top"><img src="logo.jpg" alt=""><span>Hoppiy Shopiy</span></a>
+  <nav><a href="#shop">Shop</a><a href="#about">About</a><a class="keep" href="https://www.instagram.com/hoppiy.shopiy_" target="_blank" rel="noopener">Instagram</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <div class="hand">handmade with love</div>
+      <h2>Little crochet things that feel like <em>a hug.</em></h2>
+      <p>Bags, pouches, hair accessories, dolls and cozy winter pieces. Pick what you love, tap order, and confirm it with me on Instagram.</p>
+      <div class="btns"><a class="btn" href="#shop">See the shop</a><a class="btn ghost" href="#about">How ordering works</a></div>
+    </div>
+    <div class="patch"><img src="jellyfish-bag.jpg" alt="Green crochet jellyfish bag"><div class="stamp">limited pieces</div></div>
+  </section>
+
+  <div class="info">
+    <div>Delivery all over Dhaka, Bangladesh</div>
+    <div>Each order takes 7 to 10 days to make</div>
+    <div>Want a different colour? Ask for a custom piece</div>
+  </div>
+
+  <section id="shop">
+    <h3>The shop</h3>
+    <div class="sub">tap order on anything you like</div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <h3>How to order</h3>
+    <p>Tap <b>Order</b> on a product and fill in your name, number and address. Choose the colour from the photo or ask for a custom one. Your order message is copied for you, then Instagram opens. Paste the message in my chat and press send. I'll reply to confirm.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="hand">crochet makes everything prettier</div>
+  <p>Hoppiy Shopiy · Dhaka, Bangladesh · <a href="https://www.instagram.com/hoppiy.shopiy_" target="_blank" rel="noopener">@hoppiy.shopiy_</a></p>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Order"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IG_USER = 'hoppiy.shopiy_';
+const IG_CHAT = 'https://ig.me/m/' + IG_USER;
+const IG_PROFILE = 'https://www.instagram.com/' + IG_USER;
+let products = [], cat = 'All', cur = null, form = {}, msg = '';
+
+const $ = s => document.querySelector(s);
+const taka = n => '৳' + Number(n).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('#enter').onclick = () => { $('#welcome').classList.add('gone'); sessionStorage.setItem('seen', 1); };
+if (sessionStorage.getItem('seen')) $('#welcome').classList.add('gone');
+
+async function load() {
+  let logo = null;
+  try {
+    const r = await fetch('/api/products', { cache: 'no-store' });
+    const d = await r.json();
+    if (d.products) products = d.products;
+    logo = d.logo || null;
+  } catch (e) {}
+  if (!products.length) {
+    try { products = await (await fetch('products.json?v=' + Date.now(), { cache: 'no-store' })).json(); }
+    catch (e) { $('#grid').innerHTML = '<p>Could not load products. Please refresh.</p>'; return; }
+  }
+  if (logo) {
+    document.querySelectorAll('.w-card img, .brand img').forEach(i => i.src = logo);
+    const ic = document.querySelector('link[rel=icon]'); if (ic) ic.href = logo;
+  }
+  render();
+}
+
+function render() {
+  const cats = ['All', ...new Set(products.map(p => p.category).filter(Boolean))];
+  $('#filters').innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#filters').onclick = e => { const b = e.target.closest('.chip'); if (b) { cat = b.dataset.c; render(); } };
+  const list = products.filter(p => cat === 'All' || p.category === cat);
+  $('#grid').innerHTML = list.map(p => `
+    <article class="card">
+      <div class="ph"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">${esc(p.category)}</div>
+        <h4>${esc(p.name)}</h4>
+        <p>${esc(p.desc)}</p>
+        ${p.colours ? `<div class="cols">Colours: ${esc(p.colours)}</div>` : ''}
+        <div class="row"><div class="price">${taka(p.price)} ${p.unit ? `<small>${esc(p.unit)}</small>` : ''}</div>
+        <button class="btn pink" data-id="${esc(p.id)}">Order</button></div>
+      </div>
+    </article>`).join('');
+  document.querySelectorAll('.card .btn').forEach(b => b.onclick = () => openOrder(b.dataset.id));
+}
+
+function openOrder(id) {
+  cur = products.find(p => p.id === id);
+  form = { qty: 1, custom: false };
+  stepForm();
+  $('#modal').classList.add('open');
+}
+function closeModal() { $('#modal').classList.remove('open'); }
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function head() {
+  return `<button class="x" aria-label="Close" onclick="closeModal()">×</button>
+  <div class="mini"><img src="${esc(cur.image)}" alt=""><div><b>${esc(cur.name)}</b><br>${taka(cur.price)} ${esc(cur.unit || '')}</div></div>`;
+}
+
+function stepForm() {
+  $('#sheet').innerHTML = `${'<h4>Your order details</h4>'}${head()}
+  <label for="f-name">Your name</label><input id="f-name" autocomplete="name" value="${esc(form.name)}">
+  <label for="f-phone">Phone number</label><input id="f-phone" type="tel" autocomplete="tel" value="${esc(form.phone)}">
+  <label for="f-addr">Delivery address (Dhaka)</label><textarea id="f-addr" rows="3" autocomplete="street-address">${esc(form.addr)}</textarea>
+  <label for="f-qty">Quantity</label><input id="f-qty" type="number" min="1" max="50" value="${form.qty}">
+  <label>Colour</label>
+  <div class="opts">
+    <button type="button" class="opt" id="o-same" aria-pressed="${!form.custom}">Same as the photo</button>
+    <button type="button" class="opt" id="o-cust" aria-pressed="${form.custom}">Customized</button>
+  </div>
+  <div id="custbox" style="display:${form.custom ? 'block' : 'none'}">
+    <label for="f-cust">Tell me the colour or change you want</label>
+    <textarea id="f-cust" rows="2" placeholder="Example: baby blue with white flowers">${esc(form.cust)}</textarea>
+    ${cur.colours ? `<div class="note">Colours available: ${esc(cur.colours)}</div>` : ''}
+  </div>
+  <div class="err" id="err">Please fill in your name, phone number and address.</div>
+  <div class="note">Made to order. Takes 7 to 10 days. Delivery all over Dhaka.</div>
+  <button class="btn" id="go">Order</button>`;
+  $('#o-same').onclick = () => { form.custom = false; setOpts(); };
+  $('#o-cust').onclick = () => { form.custom = true; setOpts(); $('#f-cust').focus(); };
+  $('#go').onclick = submit;
+}
+function setOpts() {
+  $('#o-same').setAttribute('aria-pressed', !form.custom);
+  $('#o-cust').setAttribute('aria-pressed', form.custom);
+  $('#custbox').style.display = form.custom ? 'block' : 'none';
+}
+function submit() {
+  form.name = $('#f-name').value.trim(); form.phone = $('#f-phone').value.trim(); form.addr = $('#f-addr').value.trim();
+  form.qty = Math.max(1, parseInt($('#f-qty').value) || 1); form.cust = ($('#f-cust').value || '').trim();
+  if (!form.name || !form.phone || !form.addr) { $('#err').style.display = 'block'; return; }
+  const total = cur.price * form.qty;
+  const colour = form.custom ? 'Customized' + (form.cust ? ': ' + form.cust : '') : 'Same as the photo';
+  msg = `Hello Hoppiy Shopiy! 🧶
+I want to order:
+
+Product: ${cur.name}
+Price: ${taka(cur.price)} ${cur.unit || ''}
+Quantity: ${form.qty}
+Total: ${taka(total)}
+Colour: ${colour}
+
+Name: ${form.name}
+Phone: ${form.phone}
+Address: ${form.addr}
+
+I confirm my order.`;
+  stepConfirm();
+}
+
+function stepConfirm() {
+  $('#sheet').innerHTML = `<h4>Almost done</h4>${head()}
+  <div class="sum">${esc(msg)}</div>
+  <div class="steps"><b>What to do next</b><ol>
+    <li>Tap <b>Confirm on Instagram</b>. Your order message is copied automatically.</li>
+    <li>Instagram opens my chat. <b>Paste the message and press send.</b></li>
+    <li>I'll reply to confirm your order.</li></ol></div>
+  <button class="btn pink" id="ig">Confirm on Instagram</button>
+  <button class="btn ghost" id="copy">Copy again</button>
+  <button class="btn ghost" id="back">Edit details</button>
+  <div class="note">If Instagram opens without the message, tap Copy again, then paste it in the chat.</div>`;
+  $('#ig').onclick = async () => { await copyMsg(); window.open(IG_CHAT, '_blank'); };
+  $('#copy').onclick = copyMsg;
+  $('#back').onclick = stepForm;
+}
+
+async function copyMsg() {
+  let ok = false;
+  try { await navigator.clipboard.writeText(msg); ok = true; } catch (e) {
+    const t = document.createElement('textarea'); t.value = msg; t.style.position = 'fixed'; t.style.opacity = 0;
+    document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+  }
+  toast(ok ? 'Copied! Now paste it in the Instagram chat and press send' : 'Could not copy. Please select the message above and copy it');
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 4500); }
+
+load();
+</script>
+</body>
+</html>
