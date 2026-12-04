@@ -11,15 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --denim: #4A4A2E;
-  --denim-d: #2C2C1A;
-  --sky: #FDECF1;
-  --sky-l: #FFFAFB;
-  --cream: #FFFFFF;
-  --pink: #F2548B;
-  --pink-d: #C93A6B;
-  --ink: #2E2A1E;
-  }
+  --denim:#C2487A; --denim-d:#9C3361; --sky:#F9D3E1; --sky-l:#FFEEF4; --cream:#FFF8FA;
+  --pink:#F4A9C4; --pink-d:#B03A6C; --ink:#4A1F33; --card:#FFE3ED; --line:#F2B6CD;
+  --display:'Fredoka','Nunito',sans-serif; --hand:'Caveat',cursive; --body:'Nunito',sans-serif;
+}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -138,12 +133,14 @@ input:focus,textarea:focus{border-color:var(--denim);outline:0}
 .about{max-width:760px;margin:50px auto 0;padding:24px 5vw;text-align:center;background:#fff;border:2px solid var(--line);border-radius:22px}
 .about h3{font-family:var(--display);font-size:1.8rem;color:var(--denim);margin-bottom:8px}
 @media(max-width:400px){.brand span{font-size:1rem}.brand img{width:38px;height:38px}.ib{width:40px}}
+img.logo{opacity:0;transition:opacity .35s}
+img.logo.ready{opacity:1}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <a class="brand" href="#top"><img class="logo" src="logo.jpg" alt=""><span>Hoppiy Shopiy</span></a>
+  <a class="brand" href="#top"><img class="logo" alt=""><span>Hoppiy Shopiy</span></a>
   <div class="icons">
     <button class="ib" id="btnSearch" aria-label="Search products">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
@@ -161,7 +158,7 @@ input:focus,textarea:focus{border-color:var(--denim);outline:0}
 
 <main id="top">
   <section class="hero">
-    <img class="logo" src="logo.jpg" alt="Hoppiy Shopiy logo">
+    <img class="logo" alt="Hoppiy Shopiy logo">
     <div class="hand">welcome to</div>
     <h1>Hoppiy Shopiy</h1>
     <p>Every piece here is crocheted by hand, stitch by stitch. Take your time, find something cute, and make it yours.</p>
@@ -208,21 +205,29 @@ const $ = s => document.querySelector(s);
 const taka = n => '৳' + Number(n).toLocaleString('en-US');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function setLogo(src) {
+  lsSet('hs_logo', src); // remember only the current logo; the old one is forgotten
+  document.querySelectorAll('img.logo').forEach(i => {
+    i.onload = i.onerror = () => i.classList.add('ready');
+    if (i.getAttribute('src') === src && i.complete && i.naturalWidth) i.classList.add('ready');
+    else i.src = src;
+  });
+  const ic = document.querySelector('link[rel=icon]'); if (ic) ic.href = src;
+}
+
 async function load() {
+  // The logo stays hidden until we know the current one, so an old picture never flashes.
   let logo = null;
   try {
-    const r = await fetch('/api/products', { cache: 'no-store' });
-    const d = await r.json();
+    const d = await (await fetch('/api/products', { cache: 'no-store' })).json();
     if (d.products) products = d.products;
     logo = d.logo || null;
   } catch (e) {}
+  setLogo(logo || 'logo.jpg');
   if (!products.length) {
     try { products = await (await fetch('products.json?v=' + Date.now(), { cache: 'no-store' })).json(); }
     catch (e) { $('#grid').innerHTML = '<p class="none">Could not load products. Please refresh.</p>'; return; }
-  }
-  if (logo) {
-    document.querySelectorAll('img.logo').forEach(i => i.src = logo);
-    const ic = document.querySelector('link[rel=icon]'); if (ic) ic.href = logo;
   }
   render();
 }
