@@ -14,7 +14,8 @@ export default async (req) => {
   if (req.method === "GET") {
     const products = await store.get("products", { type: "json" });
     const logo = await store.get("logo");
-    return json({ products: products || null, logo: logo || null });
+    const slides = await store.get("slides", { type: "json" });
+    return json({ products: products || null, logo: logo || null, slides: slides || [] });
   }
 
   if (req.method !== "POST") return json({ error: "Bad request" }, 400);
@@ -83,6 +84,18 @@ export default async (req) => {
     const id = "img-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
     await store.set(id, body.data);
     return json({ url: "/api/img/" + id });
+  }
+  if (body.action === "slides") {
+    // ad slideshow: keep the list, delete photos that were removed
+    const list = (Array.isArray(body.slides) ? body.slides : []).slice(0, 300)
+      .map((s) => ({ url: String(s.url || "").slice(0, 200) })).filter((s) => s.url.startsWith("/api/img/img-"));
+    const prev = (await store.get("slides", { type: "json" })) || [];
+    const keep = new Set(list.map((s) => s.url));
+    for (const s of prev) {
+      if (!keep.has(s.url)) await store.delete(s.url.split("/api/img/")[1]);
+    }
+    await store.setJSON("slides", list);
+    return json({ ok: true });
   }
   if (body.action === "logo") {
     // forget the previous logo so old pictures don't pile up
